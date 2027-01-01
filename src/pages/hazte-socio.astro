@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import FormularioContacto from '../components/FormularioContacto.astro';
 import pena from '../data/pena.json';
 ---
 <Base title="Hazte socio" description="Hazte socio de la Peña Bética Fieles al Balompié.">
@@ -10,7 +9,7 @@ import pena from '../data/pena.json';
     <div class="prosa">
       <h2>Cómo funciona</h2>
       <ol>
-        <li>Rellena el formulario con tus datos de contacto.</li>
+        <li>Rellena el formulario de preinscripción (unos dos minutos, desde el móvil).</li>
         <li>La secretaría de la peña te escribe para completar el alta y explicarte la cuota.</li>
         <li>Firmas la ficha de socio en persona y ya eres de la peña.</li>
       </ol>
@@ -22,8 +21,17 @@ import pena from '../data/pena.json';
       </p>
     </div>
     <div class="rounded-2xl bg-white p-6 md:p-8 shadow-sm ring-1 ring-verde/10">
-      <h2 class="text-2xl mb-6">Quiero ser socio</h2>
-      <FormularioContacto tipo="socio" boton="Enviar solicitud" />
+      <h2 class="text-2xl mb-2">Quiero ser socio</h2>
+      <p class="mb-4 text-base text-tinta/70">
+        Si el formulario no se ve bien, <a href={pena.formularioSocio} target="_blank" rel="noopener">ábrelo en una página aparte</a>.
+      </p>
+      <iframe
+        src={`${pena.formularioSocio.replace('/r/', '/embed/')}?alignLeft=1&hideTitle=1&transparentBackground=1`}
+        title="Formulario de preinscripción de socios"
+        loading="lazy"
+        class="w-full border-0"
+        style="height: 1500px;"
+      ></iframe>
     </div>
   </section>
 </Base>
